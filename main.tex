@@ -1,0 +1,112 @@
+%% start of file `template.tex'.
+% This work may be distributed and/or modified under the
+% conditions of the LaTeX Project Public License version 1.3c,
+% available at http://www.latex-project.org/lppl/.
+
+
+\documentclass[11pt,a4paper,sans]{moderncv}        % possible options include font size ('10pt', '11pt' and '12pt'), paper size ('a4paper', 'letterpaper', 'a5paper', 'legalpaper', 'executivepaper' and 'landscape') and font family ('sans' and 'roman')
+
+% modern themes
+\moderncvstyle{classic}                            % style options are 'casual' (default), 'classic', 'oldstyle' and 'banking'
+\moderncvcolor{black}                                % color options 'blue' (default), 'orange', 'green', 'red', 'purple', 'grey' and 'black'
+%\renewcommand{\familydefault}{\sfdefault}         % to set the default font; use '\sfdefault' for the default sans serif font, '\rmdefault' for the default roman one, or any tex font name
+\nopagenumbers{}                                  % uncomment to suppress automatic page numbering for CVs longer than one page
+
+% character encoding
+\usepackage[utf8]{inputenc}                       % if you are not using xelatex ou lualatex, replace by the encoding you are using
+%\usepackage{CJKutf8}                              % if you need to use CJK to typeset your resume in Chinese, Japanese or Korean
+\usepackage{multicol}
+% adjust the page margins
+%\usepackage[scale=0.8]{geometry}
+ \usepackage[left=1.3cm, right=1.3cm, top=0.8cm, bottom=1.2cm]{geometry}
+%\setlength{\hintscolumnwidth}{3cm}                % if you want to change the width of the column with the dates
+%\setlength{\makecvheadnamewidth}{10cm}           % for the 'classic' style, if you want to force the width allocated to your name and avoid line breaks. be careful though, the length is normally calculated to avoid any overlap with your personal info; use this at your own typographical risks...
+\usepackage{anyfontsize}
+\usepackage{import}
+%\usepackage{hyperref}
+
+%% Different bibliography styles
+% \usepackage{bibentry}
+% \usepackage{natbib}
+
+\usepackage{etoolbox} % must be before \makeatletter
+
+% Load helper packages
+\makeatletter
+\newcommand{\myurl}[1]{\href{#1}{#1}}
+\newcommand{\mydoi}[1]{\href{https://doi.org/#1}{doi:#1}}
+\newcommand{\mytitle}[2]{\href{#1}{\textit{#2}}} % clickable paper title
+\makeatother
+
+% personal data
+\name{Siddhant}{Ray} 
+%\vspace{-5cm}
+\address{Chicago, IL, USA}
+% optional, remove / comment the line if not wanted; the "postcode city" and and "country" arguments can be omitted or provided empty
+\phone[mobile]{+1-(773)-457-4156}  
+% optional, remove / comment the line if not wanted
+%\phone[fixed]{01234 123456}                    % optional, remove / comment the line if not wanted
+%\phone[fax]{+3~(456)~789~012}                      % optional, remove / comment the line if not wanted
+\email{siddhant.r98@gmail.com}                               % optional, remove / comment the line if not wanted
+\homepage{siddhant-ray.github.io/} % website
+\extrainfo{\href{https://github.com/Siddhant-Ray}{https://github.com/Siddhant-Ray (GitHub)}}                   
+ % optional, remove / comment the line if not wanted
+                % optional, remove / comment the line if not wanted
+%\photo[64pt][0pt]{ray.siddhant.png}                       % optional, remove / comment the line if not wanted; '64pt' is the height the picture must be resized to, 0.4pt is the thickness of the frame around it (put it to 0pt for no frame) and 'picture' is the name of the picture file
+%\quote{Some quote}  % optional, remove / comment the line if not wanted
+
+%************************************** added <<<<<<<<<<<<<<<   
+\makeatletter
+\usepackage{xpatch}
+\xpatchcmd{\makecvhead}
+{\includegraphics[width=\@photowidth]{\@photo}}
+{\begin{tikzpicture}\clip (0,0) circle (1.1cm);\node at (0,0) {\includegraphics[width=\@photowidth]{\@photo}};\end{tikzpicture}}
+{}{}
+\makeatother
+%************************************** 
+
+%----------------------------------------------------------------------------------
+%            content
+%----------------------------------------------------------------------------------
+\begin{document}
+%\begin{CJK*}{UTF8}{gbsn}                          % to typeset your resume in Chinese using CJK
+%-----       resume       ---------------------------------------------------------
+\makecvtitle 
+\vspace{-20pt}
+%\begin{center}
+    %I focus on learning, understanding and analyzing advanced engineering concepts in depth. My main areas of interest are machine learning, computer networks and distributed computing algorithms.  I am also enthusiastic about cloud computing and blockchain. I have a strong mathematical and programming background, with a keen interest to apply theoretical concepts learnt for solving practical problems.
+%\end{center}
+
+%\vspace{-20pt}
+% { \textbf{Expertise}: Marketing online et offline, Coordination des projets, Branding, Merchandising.\\
+% \textbf{Projets réalisés}:http://gnt.globo.com/especiais/projetos-multitelas}
+
+%\begin{multicols}{2}
+
+% Now it's safe to configure hyperlink colors
+\hypersetup{
+  colorlinks=true,
+  urlcolor=blue,
+  linkcolor=blue,
+  citecolor=blue
+}
+
+\input{sections/education.tex}
+\input{sections/professionalexp.tex}
+% \input{sections/researchexp.tex}
+\input{sections/publications.tex}
+\input{sections/awards.tex}
+\input{sections/patents.tex}
+\input{sections/talks.tex}
+\input{sections/service.tex}
+\input{sections/teaching.tex}
+\input{sections/selectedprojects.tex}
+\input{sections/skills.tex}
+% \input{sections/courses.tex}
+% \input{sections/leadership.tex}
+
+
+\end{document}
+
+
+%% end of file `template.tex'.
